@@ -8,7 +8,9 @@
         </div>
         <div class="d-flex gap-2">
             <a href="{{ route('courses.index') }}" class="btn btn-outline-secondary">Kembali</a>
-            <a href="{{ route('courses.edit', $course) }}" class="btn btn-primary">Edit</a>
+           @if(auth()->user()->role === 'admin')
+    <a href="{{ route('courses.edit', $course) }}" class="btn btn-primary">Edit</a>
+@endif
         </div>
     </div>
 

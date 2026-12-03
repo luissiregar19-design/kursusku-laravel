@@ -8,10 +8,17 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Participant extends Model
 {
-    protected $fillable = [
+ protected $fillable = [
         'name',
         'email',
         'phone',
+        'username',
+        'password',
+        'photo',
+    ];
+
+    protected $hidden = [
+        'password',
     ];
 
     public function enrollments(): HasMany

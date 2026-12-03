@@ -6,19 +6,13 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\RegistrationController;
 
-/*
-|--------------------------------------------------------------------------
-| Route lama (tetap publik, navigasi tetap bisa diakses)
-|--------------------------------------------------------------------------
-*/
+// Route lama (publik)
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::view('/lifecycle', 'lifecycle')->name('lifecycle');
 Route::view('/readme-git', 'readme-git')->name('readme-git');
 Route::view('/route-controller-blade', 'route-controller-blade')->name('route-controller-blade');
-Route::resource('courses', CourseController::class);
-Route::resource('enrollments', EnrollmentController::class)
-    ->only(['index', 'create', 'store']);
 
 Route::get('/pendaftaran', function () {
     $courses = [
@@ -54,11 +48,11 @@ Route::get('/courses/{course}/availability', function (int $course) {
     return response()->json($availability[$course]);
 })->name('courses.availability');
 
-/*
-|--------------------------------------------------------------------------
-| Auth: hanya untuk tamu (belum login)
-|--------------------------------------------------------------------------
-*/
+// PUBLIK: pendaftaran tanpa login
+Route::get('/daftar', [RegistrationController::class, 'create'])->name('daftar.create');
+Route::post('/daftar', [RegistrationController::class, 'store'])->name('daftar.store');
+
+// Hanya tamu
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login']);
@@ -73,12 +67,20 @@ Route::middleware('guest')->group(function () {
     Route::post('/reset-password', [AuthController::class, 'reset'])->name('password.update');
 });
 
-/*
-|--------------------------------------------------------------------------
-| Auth: hanya untuk user yang sudah login
-|--------------------------------------------------------------------------
-*/
+// Harus login
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', fn () => view('dashboard'))->name('dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // ADMIN saja
+    Route::middleware('role:admin')->group(function () {
+        Route::resource('courses', CourseController::class)
+            ->except(['index', 'show']);
+    });
+
+    // ADMIN & OPERATOR
+    Route::resource('courses', CourseController::class)
+        ->only(['index', 'show']);
+    Route::resource('enrollments', EnrollmentController::class)
+        ->only(['index', 'create', 'store']);
 });

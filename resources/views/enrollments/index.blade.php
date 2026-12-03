@@ -31,6 +31,7 @@
         <thead>
             <tr>
                 <th>No</th>
+                <th>Foto</th>
                 <th>Participant</th>
                 <th>Course</th>
                 <th>Start Date</th>
@@ -41,6 +42,17 @@
             @forelse ($enrollments as $enrollment)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
+                    <td>
+                        @if ($enrollment->participant->photo)
+                            <img src="{{ asset('storage/' . $enrollment->participant->photo) }}"
+                                 alt="Foto {{ $enrollment->participant->name }}"
+                                 style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover;">
+                        @else
+                            <div style="width: 48px; height: 48px; border-radius: 50%; background: #198754; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                                {{ strtoupper(substr($enrollment->participant->name, 0, 1)) }}
+                            </div>
+                        @endif
+                    </td>
                     <td>{{ $enrollment->participant->name }}</td>
                     <td>{{ $enrollment->course->name }}</td>
                     <td>{{ $enrollment->course->start_date?->format('d-m-Y') }}</td>
@@ -52,7 +64,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5" class="text-center text-muted" style="padding: 32px;">
+                    <td colspan="6" class="text-center text-muted" style="padding: 32px;">
                         Belum ada enrollment. Klik "Tambah Enrollment" untuk memulai.
                     </td>
                 </tr>

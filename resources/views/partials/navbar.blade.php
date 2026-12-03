@@ -18,10 +18,11 @@
                     <a class="nav-link {{ request()->routeIs('courses.*') ? 'active' : '' }}"
                        href="{{ route('courses.index') }}">Kursus</a>
                 </li>
+  
                 <li class="nav-item">
-                    <a class="nav-link {{ request()->routeIs('enrollments.*') ? 'active' : '' }}"
-                       href="{{ route('enrollments.create') }}">Pendaftaran</a>
-                </li>
+    <a class="nav-link {{ request()->routeIs('enrollments.index') ? 'active' : '' }}"
+       href="{{ route('enrollments.index') }}">Enrollment</a>
+</li>
 
                 @auth
                     <li class="nav-item ms-lg-3">
@@ -46,7 +47,7 @@
                     </li>
                     <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
                         <a class="btn btn-outline-light btn-sm rounded-pill px-3"
-                           href="{{ route('register') }}">Daftar</a>
+                           href="{{ route('daftar.create') }}">Daftar</a>
                     </li>
                 @endauth
             </ul>

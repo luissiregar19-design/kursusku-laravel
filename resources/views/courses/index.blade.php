@@ -8,7 +8,9 @@
             <h1 class="h3 mb-1">Daftar Kursus</h1>
             <p class="text-muted mb-0">Data diambil dari MySQL melalui Eloquent.</p>
         </div>
-        <a href="{{ route('courses.create') }}" class="btn btn-primary">+ Tambah Kursus</a>
+      @if(auth()->user()->role === 'admin')
+    <a href="{{ route('courses.create') }}" class="btn btn-primary">+ Tambah Kursus</a>
+@endif
     </div>
 
     <form method="GET" action="{{ route('courses.index') }}" class="row g-2 mb-3">
